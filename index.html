@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Prapti (Nunu) — Always You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #050711;
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .font-pixel { font-family: 'Press Start 2P', 'Silkscreen', monospace; }
+    .font-silk { font-family: 'Silkscreen', monospace; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    .font-serif-poetic { font-family: 'Cormorant Garamond', serif; }
+
+    /* Ordered Dither & Subtle CRT Scanline Overlay */
+    .pixel-scanlines {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 50%, rgba(0, 0, 0, 0.09) 50%);
+      background-size: 4px 4px, 100% 4px;
+    }
+
+    /* Classic Windows 95/98 Retro Bevel & Window Frame */
+    .retro-window {
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.9),
+        0 0 0 2px #8ca2cc,
+        inset 1px 1px 0 #ffffff,
+        0 0 50px rgba(68, 106, 196, 0.25);
+    }
+
+    .retro-bevel-btn {
+      background: linear-gradient(180deg, #dce6f7 0%, #b8c9e6 100%);
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #53668a;
+      border-bottom: 2px solid #53668a;
+      color: #16223b;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .retro-bevel-btn:active {
+      border-top: 2px solid #53668a;
+      border-left: 2px solid #53668a;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      transform: translateY(1px);
+    }
+
+    .retro-inset-panel {
+      background: rgba(8, 14, 34, 0.84);
+      border-top: 2px solid #2b3f6b;
+      border-left: 2px solid #2b3f6b;
+      border-right: 2px solid #8ea7d6;
+      border-bottom: 2px solid #8ea7d6;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Luminous Retro Text Glows */
+    .glow-pink {
+      color: #ff9ec7;
+      text-shadow:
+        0 3px 0 #4f1630,
+        0 0 20px rgba(255, 142, 193, 0.78),
+        0 0 42px rgba(255, 110, 175, 0.42);
+    }
+
+    .glow-blue {
+      color: #93bdff;
+      text-shadow:
+        0 3px 0 #152952,
+        0 0 20px rgba(130, 178, 255, 0.72);
+    }
+
+    .glow-gold {
+      color: #ffe38f;
+      text-shadow:
+        0 3px 0 #4d3508,
+        0 0 20px rgba(255, 218, 115, 0.72);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86) translateY(8px); opacity: 0; }
+      65% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.3s ease-in-out infinite;
+    }
+
+    .word-token {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .word-token.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Pixel Scrollbar for the Final Letter */
+    .pixel-scroll::-webkit-scrollbar { width: 8px; }
+    .pixel-scroll::-webkit-scrollbar-track { background: #0c1530; }
+    .pixel-scroll::-webkit-scrollbar-thumb {
+      background: #8ca2cc;
+      border: 1px solid #1b2847;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center bg-[#04060e]">
+
+  <!-- Main Responsive Retro App Shell (Full-bleed on mobile, classic framed window on desktop) -->
+  <div
+    id="app-shell"
+    class="retro-window relative w-full h-full sm:w-[460px] sm:h-[840px] sm:max-h-[94vh] sm:rounded-lg overflow-hidden flex flex-col bg-[#091026]"
+  >
+    <!-- Windows 95/98 Title Bar -->
+    <header class="relative z-30 h-9 px-3 bg-gradient-to-r from-[#192b59] via-[#2b488f] to-[#4c72bf] border-b-2 border-[#8ca2cc] flex items-center justify-between shrink-0 text-white">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Pixel Heart Icon -->
+        <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0">
+          <rect x="2" y="3" width="4" height="2" fill="#ff9ec7" />
+          <rect x="10" y="3" width="4" height="2" fill="#ff9ec7" />
+          <rect x="1" y="5" width="14" height="3" fill="#ff9ec7" />
+          <rect x="2" y="8" width="12" height="2" fill="#ff75b0" />
+          <rect x="4" y="10" width="8" height="2" fill="#ff75b0" />
+          <rect x="6" y="12" width="4" height="2" fill="#e0488a" />
+          <rect x="7" y="14" width="2" height="1" fill="#e0488a" />
+        </svg>
+        <span id="window-title" class="font-silk text-[11px] sm:text-xs font-bold tracking-wide truncate">
+          FOR_NUNU.exe — 4 Years of You
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span
+          id="music-badge"
+          title="Background Music Playing"
+          class="px-2 py-0.5 rounded bg-[#101c3d] border border-[#6e8ec9] text-[10px] font-bold text-[#ff9ec7]"
+        >
+          ♪ BGM
+        </span>
+        <button
+          id="restart-all-btn"
+          type="button"
+          title="Restart from Beginning"
+          class="retro-bevel-btn px-2 py-0.5 text-[10px] font-bold cursor-pointer"
+        >
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Chapter Navigation Tabs -->
+    <nav class="relative z-30 bg-[#131f42] border-b border-[#3a538a] px-2 py-1.5 grid grid-cols-4 gap-1 shrink-0">
+      <button
+        type="button"
+        data-chapter="0"
+        class="chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer bg-[#2c4687] text-white border border-[#8ca2cc]"
+      >
+        01. SIGNAL
+      </button>
+      <button
+        type="button"
+        data-chapter="1"
+        class="chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer text-[#9cb5e6] hover:bg-[#1e3163]"
+      >
+        02. DAISY
+      </button>
+      <button
+        type="button"
+        data-chapter="2"
+        class="chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer text-[#9cb5e6] hover:bg-[#1e3163]"
+      >
+        03. PRA &amp; US
+      </button>
+      <button
+        type="button"
+        data-chapter="3"
+        class="chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer text-[#9cb5e6] hover:bg-[#1e3163]"
+      >
+        04. LETTER
+      </button>
+    </nav>
+
+    <!-- Full-Height Living Dithered Pixel Canvas Backdrop + Interactive Stage -->
+    <div id="stage-wrapper" class="relative flex-1 w-full h-full overflow-hidden">
+      <canvas id="world-canvas" class="block w-full h-full"></canvas>
+      <div class="pixel-scanlines absolute inset-0 pointer-events-none z-10"></div>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 1: SINCE 2023 — STAY BY MY SIDE                           -->
+      <!-- ================================================================= -->
+      <section
+        id="chapter-0"
+        class="chapter-view absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 pointer-events-none"
+      >
+        <div class="text-center mt-2 animate-pop-in">
+          <span class="inline-block px-3 py-1 rounded bg-[#162652]/90 border border-[#6e8ec9] text-[10px] text-[#b8d0ff] tracking-widest uppercase">
+            SINCE 2023 • 4 YEARS
+          </span>
+          <h1 class="font-pixel text-xl sm:text-2xl glow-pink mt-3 leading-relaxed">
+            HEY NUNU...
+          </h1>
+          <p class="font-silk text-xs sm:text-sm text-[#cfe0ff]/95 mt-2 leading-relaxed max-w-xs sm:max-w-sm mx-auto">
+            First time I saw you in 2023, I’ve always wanted it to be you—and as years passed, I only fell deeper.
+          </p>
+        </div>
+
+        <!-- Interactive 4-Year Signal Nodes (Tap to clear static) -->
+        <div class="my-auto flex flex-col items-center gap-3 w-full max-w-sm mx-auto pointer-events-auto">
+          <div class="retro-inset-panel w-full p-3.5 rounded text-center">
+            <p id="signal-prompt" class="text-[11px] text-[#ffe38f] tracking-wider uppercase mb-3">
+              TAP EACH MEMORY NODE (0/4)
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="unlockSignalNode(0, this)"
+                class="signal-node retro-bevel-btn p-2.5 text-left rounded cursor-pointer flex flex-col gap-1"
+              >
+                <span class="text-[9px] font-bold text-[#5e2340]">2023 • FIRST SIGHT</span>
+                <span class="node-label text-[10px] text-[#283a63]">[TAP TO OPEN]</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="unlockSignalNode(1, this)"
+                class="signal-node retro-bevel-btn p-2.5 text-left rounded cursor-pointer flex flex-col gap-1"
+              >
+                <span class="text-[9px] font-bold text-[#5e2340]">YEARS PASSING</span>
+                <span class="node-label text-[10px] text-[#283a63]">[TAP TO OPEN]</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="unlockSignalNode(2, this)"
+                class="signal-node retro-bevel-btn p-2.5 text-left rounded cursor-pointer flex flex-col gap-1"
+              >
+                <span class="text-[9px] font-bold text-[#5e2340]">WHY YOU RETURN</span>
+                <span class="node-label text-[10px] text-[#283a63]">[TAP TO OPEN]</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="unlockSignalNode(3, this)"
+                class="signal-node retro-bevel-btn p-2.5 text-left rounded cursor-pointer flex flex-col gap-1"
+              >
+                <span class="text-[9px] font-bold text-[#5e2340]">THIS TIME • STAY</span>
+                <span class="node-label text-[10px] text-[#283a63]">[TAP TO OPEN]</span>
+              </button>
+            </div>
+
+            <div id="signal-memory-box" class="mt-3 min-h-[76px] p-3 rounded bg-[#050a1a]/92 border border-[#3c568f] flex items-center justify-center">
+              <p id="signal-memory-text" class="font-handwriting text-xl sm:text-2xl text-[#eef4ff] leading-snug">
+                First time I saw you in 2023, I’ve always wanted it to be you... tap each block above.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 pb-2 pointer-events-auto">
+          <button
+            id="to-chapter-1-btn"
+            type="button"
+            onclick="switchChapter(1)"
+            class="retro-bevel-btn px-5 py-2.5 font-pixel text-[10px] sm:text-[11px] tracking-wider cursor-pointer"
+          >
+            NEXT: THE MOONLIT DAISY →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 2: NATURALISTIC WIND-SWAYING DITHERED DAISY (ALWAYS YOU)  -->
+      <!-- ================================================================= -->
+      <section
+        id="chapter-1"
+        class="chapter-view hidden absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 pointer-events-none"
+      >
+        <div class="text-center mt-2">
+          <h2
+            id="daisy-heading"
+            class="font-pixel text-xl sm:text-2xl glow-pink tracking-wider leading-relaxed"
+          >
+            PLUCK A PETAL
+          </h2>
+          <p
+            id="daisy-subtext"
+            class="font-silk text-xs text-[#c5d8ff]/90 mt-1.5"
+          >
+            Tap or swipe the petals in the breeze...
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-2.5 pb-2 pointer-events-auto">
+          <div
+            id="daisy-pill"
+            class="px-3.5 py-1 rounded-full bg-[#081026]/80 border border-[#7ea2e8]/40 text-[10px] text-[#cfe0ff] tracking-wider"
+          >
+            11 PETALS LEFT FOR PRAPTI
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="daisy-rebloom-btn"
+              type="button"
+              onclick="initDaisy()"
+              class="hidden retro-bevel-btn px-3.5 py-2 font-pixel text-[9px] cursor-pointer"
+            >
+              ↻ REBLOOM
+            </button>
+            <button
+              id="to-chapter-2-btn"
+              type="button"
+              onclick="switchChapter(2)"
+              class="retro-bevel-btn px-4 py-2 font-pixel text-[10px] cursor-pointer"
+            >
+              NEXT: WHEN PRA RISES →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 3: WHEN PRA RISES — OUR FUTURE WORLD TOUR                 -->
+      <!-- ================================================================= -->
+      <section
+        id="chapter-2"
+        class="chapter-view hidden absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 pointer-events-none"
+      >
+        <div class="text-center mt-1">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-[#2e2107]/90 border border-[#e3b956] text-[9px] text-[#ffe38f] tracking-widest uppercase">
+            THE PROMISE • IN A YEAR OR SO
+          </span>
+          <h2 class="font-pixel text-lg sm:text-xl glow-gold mt-2 leading-relaxed">
+            WHEN PRA RISES
+          </h2>
+          <p class="font-silk text-[11px] sm:text-xs text-[#d6e4ff]/90 mt-1">
+            Tap each pin I’ve saved up for—our flight path around the world.
+          </p>
+        </div>
+
+        <!-- Interactive Destination Pins -->
+        <div class="mt-auto mb-3 w-full max-w-sm mx-auto pointer-events-auto space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="selectDestination(0)"
+              class="dest-btn retro-bevel-btn px-2.5 py-2 text-[10px] font-bold text-left rounded cursor-pointer flex items-center justify-between"
+            >
+              <span>✈ SWISS ALPS</span>
+              <span class="text-[#9e2a5b]">♥</span>
+            </button>
+            <button
+              type="button"
+              onclick="selectDestination(1)"
+              class="dest-btn retro-bevel-btn px-2.5 py-2 text-[10px] font-bold text-left rounded cursor-pointer flex items-center justify-between"
+            >
+              <span>🌸 KYOTO NIGHTS</span>
+              <span class="text-[#9e2a5b]">♥</span>
+            </button>
+            <button
+              type="button"
+              onclick="selectDestination(2)"
+              class="dest-btn retro-bevel-btn px-2.5 py-2 text-[10px] font-bold text-left rounded cursor-pointer flex items-center justify-between"
+            >
+              <span>🌌 NORTHERN LIGHTS</span>
+              <span class="text-[#9e2a5b]">♥</span>
+            </button>
+            <button
+              type="button"
+              onclick="selectDestination(3)"
+              class="dest-btn retro-bevel-btn px-2.5 py-2 text-[10px] font-bold text-left rounded cursor-pointer flex items-center justify-between"
+            >
+              <span>🌊 AMALFI COAST</span>
+              <span class="text-[#9e2a5b]">♥</span>
+            </button>
+          </div>
+
+          <div class="retro-inset-panel p-3 rounded text-center">
+            <p id="dest-title" class="text-[10px] text-[#ffe38f] tracking-widest uppercase">
+              SAVED FOR NUNU • 0 / 4 STOPS LIT
+            </p>
+            <p id="dest-desc" class="font-handwriting text-xl sm:text-2xl text-[#eef4ff] mt-1 leading-snug">
+              Every rupee, every late night building PRA—all of it is saved so I can show you the world.
+            </p>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button
+              type="button"
+              onclick="switchChapter(3)"
+              class="retro-bevel-btn px-5 py-2.5 font-pixel text-[10px] sm:text-[11px] tracking-wider cursor-pointer"
+            >
+              OPEN FINAL LETTER ♥
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 4: FOR_NUNU.txt — WARM UNSENT LETTER                      -->
+      <!-- ================================================================= -->
+      <section
+        id="chapter-3"
+        class="chapter-view hidden absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 pointer-events-none"
+      >
+        <div class="text-center mt-1">
+          <h2 class="font-pixel text-lg sm:text-xl glow-pink leading-relaxed">
+            FOR PRAPTI (NUNU)
+          </h2>
+          <p class="font-silk text-[10px] sm:text-xs text-[#b8ceff]/85 mt-1">
+            No pressure. No expectations. Just the truth.
+          </p>
+        </div>
+
+        <!-- Scrollable Retro Notepad Letter -->
+        <div class="my-auto w-full max-w-md mx-auto pointer-events-auto">
+          <div class="retro-inset-panel rounded-md overflow-hidden shadow-2xl">
+            <div class="bg-[#1b2d5e] px-3 py-1.5 border-b border-[#5370ad] flex items-center justify-between text-[10px] text-[#dce8ff]">
+              <span>📝 FOR_NUNU.txt — Read-Only Heart</span>
+              <span class="text-[#ff9ec7]">♥</span>
+            </div>
+
+            <div
+              id="final-letter-scroll"
+              class="pixel-scroll max-h-[52vh] sm:max-h-[56vh] overflow-y-auto p-4 sm:p-5 bg-[#070d21]/92"
+            >
+              <p
+                id="final-letter-text"
+                class="font-handwriting text-[22px] sm:text-[25px] leading-relaxed text-[#f2f6ff] whitespace-pre-line"
+              >My dearest Prapti, my Nunu,
+
+Four years is a long time to keep coming back into each other’s orbit, only to disappear into silence again. I don’t know why you still keep me blocked on your main ID—and honestly, I don’t even want to ask or know the reason. I won’t pretend it doesn’t hurt, because it does, every single time.
+
+What I do know is that after all these years, through all the quiet months and closed doors, how much you mean to me hasn’t faded by even a fraction. Everything I have saved—every dream, every plan, every piece of patience—has quietly had your name written on it.
+
+Give me a year or so. Once PRA rises the way I know it will, I am going to take you across the world, just like I always promised—watching sunsets in places we only talked about late at night.
+
+You never have to explain anything to me, Nunu. Just know that wherever life takes us, it is always going to be you—or no one.
+
+Always yours.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 pb-2 pointer-events-auto">
+          <button
+            type="button"
+            onclick="burstPixelHearts()"
+            class="retro-bevel-btn px-4 py-2 font-pixel text-[10px] cursor-pointer"
+          >
+            ♥ SEND WARMTH
+          </button>
+          <button
+            type="button"
+            onclick="switchChapter(0)"
+            class="retro-bevel-btn px-3.5 py-2 font-pixel text-[10px] cursor-pointer"
+          >
+            ↺ START OVER
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. ALWAYS-ON BACKGROUND MUSIC ("Falling In Love.mp3") & CHIME ENGINE
+     * =========================================================================
+     */
+    const BG_MUSIC_URL = 'https://file.garden/axZcKIr-dmSH0R7p/Falling%20In%20Love.mp3';
+    const bgAudio = new Audio(BG_MUSIC_URL);
+    bgAudio.loop = true;
+    bgAudio.preload = 'auto';
+    bgAudio.volume = 0.72;
+    bgAudio.muted = false;
+
+    let audioCtx = null;
+
+    function ensureBgMusicPlaying() {
+      bgAudio.muted = false;
+      if (bgAudio.paused) {
+        bgAudio.play().catch(() => {});
+      }
+    }
+
+    // Attempt immediate autoplay on load and guarantee playback on the very first touch/click
+    window.addEventListener('DOMContentLoaded', ensureBgMusicPlaying);
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, ensureBgMusicPlaying, { passive: true });
+    });
+
+    function initAudio() {
+      ensureBgMusicPlaying();
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(notes, duration = 0.7, volume = 0.055, stagger = 0.07) {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * stagger);
+          gain.gain.setValueAtTime(0.0001, now + i * stagger);
+          gain.gain.exponentialRampToValueAtTime(volume, now + i * stagger + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * stagger + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * stagger);
+          osc.stop(now + i * stagger + duration + 0.05);
+        });
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 2. CANVAS & BAYER DITHER PATTERN SETUP
+     * =========================================================================
+     */
+    const stageWrapper = document.getElementById('stage-wrapper');
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let W = 420;
+    let H = 740;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let currentChapter = 0;
+
+    let ditherPattern = null;
+    function buildDitherPattern() {
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = 4;
+      pCanvas.height = 4;
+      const pCtx = pCanvas.getContext('2d');
+      const bayer = [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ];
+      for (let y = 0; y < 4; y++) {
+        for (let x = 0; x < 4; x++) {
+          const alpha = (bayer[y][x] / 16) * 0.085;
+          pCtx.fillStyle = `rgba(190, 218, 255, ${alpha})`;
+          pCtx.fillRect(x, y, 1, 1);
+        }
+      }
+      ditherPattern = ctx.createPattern(pCanvas, 'repeat');
+    }
+
+    /**
+     * =========================================================================
+     * 3. SHARED NOCTURNAL ENVIRONMENT (STARS, FIREFLIES, MEADOW, HEART SPARKS)
+     * =========================================================================
+     */
+    let stars = [];
+    let fireflies = [];
+    let grassBlades = [];
+    let heartSparks = [];
+
+    function rebuildBackdrop() {
+      stars = Array.from({ length: 64 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * (H * 0.68),
+        size: Math.random() < 0.25 ? 3 : 2,
+        isCross: Math.random() < 0.24,
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.2 + Math.random() * 2.1
+      }));
+
+      fireflies = Array.from({ length: 26 }, () => ({
+        x: Math.random() * W,
+        y: H * (0.35 + Math.random() * 0.56),
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: -0.12 - Math.random() * 0.22,
+        radius: 1.6 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2,
+        hue: Math.random() < 0.62 ? '#ffe89e' : '#ff9ec7'
+      }));
+
+      const groundTop = H * 0.875;
+      const count = Math.floor(W / 3.2);
+      grassBlades = Array.from({ length: count }, (_, i) => ({
+        x: (i / count) * W + (Math.random() - 0.5) * 4,
+        baseY: groundTop + Math.random() * 14,
+        height: 12 + Math.random() * 22,
+        width: 2 + Math.random() * 1.6,
+        lean: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        shade: Math.random() < 0.4 ? '#358f49' : Math.random() < 0.7 ? '#266e38' : '#49ab5c'
+      }));
+    }
+
+    function resizeStage() {
+      const rect = stageWrapper.getBoundingClientRect();
+      W = rect.width;
+      H = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildBackdrop();
+    }
+
+    function spawnPixelHearts(cx, cy, count = 18, color = '#ff9ec7') {
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+        const spd = 0.8 + Math.random() * 2.8;
+        heartSparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.9,
+          life: 1,
+          decay: 0.013 + Math.random() * 0.008,
+          color,
+          isHeart: true
+        });
+      }
+    }
+
+    function burstPixelHearts() {
+      playChime([523.25, 659.25, 783.99, 987.77, 1318.51], 1.1, 0.07, 0.08);
+      spawnPixelHearts(W * 0.5, H * 0.45, 34, '#ff9ec7');
+    }
+
+    /**
+     * =========================================================================
+     * 4. CHAPTER NAVIGATION & WORD-BY-WORD LETTER REVEAL
+     * =========================================================================
+     */
+    const windowTitles = [
+      '01_SIGNAL.exe — 4 Years of Nunu',
+      '02_DAISY.exe — Loves Me, Loves Me Not',
+      '03_PRA_WORLD.exe — Our Future Flight Path',
+      '04_FOR_NUNU.txt — Always You or No One'
+    ];
+
+    let letterPrepared = false;
+    let letterRevealed = false;
+
+    function prepareFinalLetterWords() {
+      if (letterPrepared) return;
+      const el = document.getElementById('final-letter-text');
+      const raw = el.textContent.trim();
+      el.innerHTML = '';
+      letterPrepared = true;
+
+      raw.split('\n').forEach((line, lIdx, arr) => {
+        if (line.trim() === '') {
+          el.appendChild(document.createElement('br'));
+          return;
+        }
+        line.split(/(\s+)/).forEach((part) => {
+          if (/^\s+$/.test(part)) {
+            el.appendChild(document.createTextNode(' '));
+          } else if (part.length > 0) {
+            const span = document.createElement('span');
+            span.className = 'word-token';
+            span.textContent = part;
+            el.appendChild(span);
+          }
+        });
+        if (lIdx < arr.length - 1) {
+          el.appendChild(document.createElement('br'));
+        }
+      });
+    }
+
+    function revealFinalLetterWords() {
+      prepareFinalLetterWords();
+      if (letterRevealed) return;
+      letterRevealed = true;
+      const tokens = document.querySelectorAll('#final-letter-text .word-token');
+      tokens.forEach((tok, idx) => {
+        setTimeout(() => {
+          tok.classList.add('shown');
+        }, idx * 34);
+      });
+    }
+
+    function switchChapter(index) {
+      currentChapter = index;
+      document.getElementById('window-title').textContent = windowTitles[index];
+
+      document.querySelectorAll('.chapter-view').forEach((view, idx) => {
+        if (idx === index) {
+          view.classList.remove('hidden');
+        } else {
+          view.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.chapter-tab').forEach((tab, idx) => {
+        if (idx === index) {
+          tab.className =
+            'chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer bg-[#2c4687] text-white border border-[#8ca2cc]';
+        } else {
+          tab.className =
+            'chapter-tab py-1 px-1 text-[9px] sm:text-[10px] font-bold rounded text-center transition cursor-pointer text-[#9cb5e6] hover:bg-[#1e3163]';
+        }
+      });
+
+      playChime([587.33, 783.99], 0.45, 0.045, 0.05);
+
+      if (index === 3) {
+        revealFinalLetterWords();
+        spawnPixelHearts(W * 0.5, H * 0.3, 16, '#ff9ec7');
+      }
+    }
+
+    document.querySelectorAll('.chapter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        switchChapter(Number(tab.dataset.chapter));
+      });
+    });
+
+    /**
+     * =========================================================================
+     * 5. CHAPTER 1: 4-YEAR SIGNAL NODES (SINCE 2023 — STAY BY MY SIDE)
+     * =========================================================================
+     */
+    const SIGNAL_MEMORIES = [
+      '2023: The first time I saw you, I’ve always wanted it to be you—and as the years passed, that feeling has never changed.',
+      'As every year went by, I realized I was getting more and more obsessed with you every other day, Nunu.',
+      'I don’t know why you keep returning to me as well, and I honestly don’t know what you even think of me or how you see me...',
+      'But I hope you stay by my side—because this time I seriously don’t want to lose you. Stay by my side.'
+    ];
+    const unlockedSignals = new Set();
+
+    function unlockSignalNode(idx, btnEl) {
+      ensureBgMusicPlaying();
+      unlockedSignals.add(idx);
+      const label = btnEl.querySelector('.node-label');
+      if (label) {
+        label.textContent = 'READ ♥';
+        label.className = 'node-label text-[10px] font-bold text-[#9e2a5b]';
+      }
+
+      const memText = document.getElementById('signal-memory-text');
+      memText.textContent = SIGNAL_MEMORIES[idx];
+
+      const count = unlockedSignals.size;
+      const prompt = document.getElementById('signal-prompt');
+      if (count >= 4) {
+        prompt.textContent = 'STAY BY MY SIDE, NUNU ♥ (4/4)';
+        prompt.className = 'text-[11px] text-[#ff9ec7] tracking-wider uppercase mb-3';
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.9, 0.06, 0.07);
+      } else {
+        prompt.textContent = `MEMORY OPENED (${count}/4) — KEEP TAPPING`;
+        playChime([587.33, 880.0], 0.5, 0.05, 0.06);
+      }
+
+      const rect = btnEl.getBoundingClientRect();
+      const sRect = stageWrapper.getBoundingClientRect();
+      spawnPixelHearts(rect.left - sRect.left + rect.width / 2, rect.top - sRect.top + rect.height / 2, 12, '#ff9ec7');
+    }
+
+    /**
+     * =========================================================================
+     * 6. CHAPTER 2: NATURALISTIC WIND-SWAYING DAISY (ALWAYS ENDS ON "ALWAYS YOU")
+     * =========================================================================
+     */
+    const TOTAL_PETALS = 11;
+    let petals = [];
+    let fallingPetals = [];
+    let hoveredPetalIndex = -1;
+    let pluckCount = 0;
+    let daisyComplete = false;
+
+    let stemSwayAngle = 0;
+    let stemSwayVel = 0;
+    let headBobX = 0;
+    let headBobY = 0;
+    let headVelX = 0;
+    let headVelY = 0;
+
+    function initDaisy() {
+      petals = [];
+      fallingPetals = [];
+      pluckCount = 0;
+      daisyComplete = false;
+      hoveredPetalIndex = -1;
+      stemSwayAngle = 0;
+      stemSwayVel = 0;
+      headBobX = 0;
+      headBobY = 0;
+      headVelX = 0;
+      headVelY = 0;
+
+      for (let i = 0; i < TOTAL_PETALS; i++) {
+        const baseAngle = (i / TOTAL_PETALS) * Math.PI * 2 - Math.PI / 2;
+        petals.push({
+          baseAngle: baseAngle + (Math.random() - 0.5) * 0.08,
+          length: 66 + (Math.random() - 0.5) * 8,
+          width: 21 + (Math.random() - 0.5) * 3,
+          curve: (Math.random() - 0.5) * 0.14,
+          flutterPhase: Math.random() * Math.PI * 2,
+          flutterSpeed: 1.8 + Math.random() * 1.2,
+          hoverLift: 0,
+          plucked: false
+        });
+      }
+
+      document.getElementById('daisy-heading').textContent = 'PLUCK A PETAL';
+      document.getElementById('daisy-heading').className =
+        'font-pixel text-xl sm:text-2xl glow-pink tracking-wider leading-relaxed';
+      document.getElementById('daisy-subtext').textContent = 'Tap or swipe the petals in the breeze...';
+      document.getElementById('daisy-pill').textContent = `${TOTAL_PETALS} PETALS LEFT FOR PRAPTI`;
+      document.getElementById('daisy-pill').classList.remove('hidden');
+      document.getElementById('daisy-rebloom-btn').classList.add('hidden');
+    }
+
+    function getFlowerHeadCenter() {
+      const rootX = W * 0.5;
+      const rootY = H * 0.885;
+      const stemHeight = Math.min(H * 0.37, 250);
+      return {
+        rootX,
+        rootY,
+        x: rootX + Math.sin(stemSwayAngle) * stemHeight + headBobX,
+        y: rootY - Math.cos(stemSwayAngle) * stemHeight + headBobY
+      };
+    }
+
+    function pluckPetal(index) {
+      const p = petals[index];
+      if (!p || p.plucked || daisyComplete) return;
+
+      p.plucked = true;
+      pluckCount++;
+      const remaining = petals.filter((item) => !item.plucked).length;
+
+      // Guaranteed "ALWAYS YOU, NUNU" on the final petal regardless of order
+      const isAlwaysYou = remaining === 0 ? true : pluckCount % 2 === 1;
+      const isFinal = remaining === 0;
+
+      if (isFinal) {
+        playChime([523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98], 1.35, 0.08, 0.075);
+      } else if (isAlwaysYou) {
+        playChime([587.33, 739.99, 880.0], 0.55, 0.06, 0.06);
+      } else {
+        playChime([493.88, 440.0], 0.55, 0.05, 0.06);
+      }
+
+      const pos = getFlowerHeadCenter();
+      const worldAngle = p.baseAngle + stemSwayAngle;
+      const tugDirX = Math.cos(worldAngle);
+      const tugDirY = Math.sin(worldAngle);
+
+      stemSwayVel += tugDirX * 0.045;
+      headVelX += tugDirX * 3.6;
+      headVelY += tugDirY * 2.3;
+
+      const startX = pos.x + tugDirX * 26;
+      const startY = pos.y + tugDirY * 26;
+
+      fallingPetals.push({
+        x: startX,
+        y: startY,
+        vx: tugDirX * (1.7 + Math.random() * 1.4) + (Math.random() - 0.5) * 0.8,
+        vy: tugDirY * 1.1 - 1.1,
+        angle: worldAngle,
+        spin: (Math.random() - 0.5) * 0.08,
+        flutterPhase: Math.random() * Math.PI * 2,
+        flutterFreq: 3.4 + Math.random() * 1.5,
+        length: p.length * 0.92,
+        width: p.width * 0.92,
+        curve: p.curve,
+        landed: false,
+        landY: H * (0.885 + Math.random() * 0.075)
+      });
+
+      spawnPixelHearts(
+        isFinal ? pos.x : startX + tugDirX * 20,
+        isFinal ? pos.y : startY + tugDirY * 20,
+        isFinal ? 30 : 8,
+        isAlwaysYou ? '#ff9ec7' : '#93bdff'
+      );
+
+      const heading = document.getElementById('daisy-heading');
+      const subtext = document.getElementById('daisy-subtext');
+      const pill = document.getElementById('daisy-pill');
+
+      heading.classList.remove('animate-pop-in', 'animate-pulse-gentle');
+      void heading.offsetWidth;
+
+      if (isFinal) {
+        daisyComplete = true;
+        heading.textContent = 'ALWAYS YOU, NUNU ♥';
+        heading.className =
+          'font-pixel text-xl sm:text-2xl glow-pink tracking-wider leading-relaxed animate-pop-in animate-pulse-gentle';
+        subtext.textContent = 'Every petal, every year—always you or no one.';
+        pill.classList.add('hidden');
+        document.getElementById('daisy-rebloom-btn').classList.remove('hidden');
+      } else if (isAlwaysYou) {
+        heading.textContent = 'ALWAYS YOU';
+        heading.className = 'font-pixel text-xl sm:text-2xl glow-pink tracking-wider leading-relaxed animate-pop-in';
+        subtext.textContent = `${remaining} petal${remaining === 1 ? '' : 's'} left...`;
+        pill.textContent = `${remaining} PETAL${remaining === 1 ? '' : 'S'} LEFT`;
+      } else {
+        heading.textContent = 'SILENCE & DISTANCE';
+        heading.className = 'font-pixel text-lg sm:text-xl glow-blue tracking-wider leading-relaxed animate-pop-in';
+        subtext.textContent = `${remaining} petal${remaining === 1 ? '' : 's'} left...`;
+        pill.textContent = `${remaining} PETAL${remaining === 1 ? '' : 'S'} LEFT`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. CHAPTER 3: WHEN PRA RISES — INTERACTIVE WORLD DESTINATIONS
+     * =========================================================================
+     */
+    const DESTINATIONS = [
+      {
+        name: 'SWISS ALPS • SNOWY MORNINGS',
+        desc: 'A quiet wooden balcony overlooking white peaks, two warm mugs, and zero distance between us.',
+        nx: 0.48,
+        ny: 0.34
+      },
+      {
+        name: 'KYOTO • LANTERN-LIT STREETS',
+        desc: 'Walking hand-in-hand under cherry blossoms and golden paper lanterns with my favorite person.',
+        nx: 0.82,
+        ny: 0.42
+      },
+      {
+        name: 'ICELAND • NORTHERN LIGHTS',
+        desc: 'Watching emerald ribbons dance across the arctic sky—realizing nothing outshines your smile.',
+        nx: 0.36,
+        ny: 0.22
+      },
+      {
+        name: 'AMALFI COAST • GOLDEN SUNSETS',
+        desc: 'Cliffside ocean views, salty breeze, and fulfilling every promise I made while building PRA.',
+        nx: 0.54,
+        ny: 0.46
+      }
+    ];
+    let activeDestIndex = -1;
+    const visitedDests = new Set();
+
+    function selectDestination(idx) {
+      activeDestIndex = idx;
+      visitedDests.add(idx);
+      const d = DESTINATIONS[idx];
+
+      document.getElementById('dest-title').textContent = `${d.name} (${visitedDests.size}/4 LIT)`;
+      document.getElementById('dest-desc').textContent = d.desc;
+
+      playChime([523.25, 659.25, 987.77, 1318.51], 0.9, 0.065, 0.07);
+      spawnPixelHearts(W * d.nx, H * d.ny, 18, '#ffe38f');
+    }
+
+    /**
+     * =========================================================================
+     * 8. CANVAS RENDERING (MOONLIT SKY, SIGNAL WAVES, DAISY, FLIGHT ARCS)
+     * =========================================================================
+     */
+    function getWindAt(t) {
+      return (
+        Math.sin(t * 0.85) * 0.032 +
+        Math.sin(t * 1.95 + 1.1) * 0.014 +
+        Math.cos(t * 3.4) * 0.005
+      );
+    }
+
+    function drawSharedWorld(t, wind) {
+      // Deep Nocturnal Indigo-Sapphire Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.88);
+      skyGrad.addColorStop(0, '#060a1c');
+      skyGrad.addColorStop(0.46, '#112052');
+      skyGrad.addColorStop(0.84, '#213e85');
+      skyGrad.addColorStop(1, '#2f54a3');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (ditherPattern) {
+        ctx.fillStyle = ditherPattern;
+        ctx.fillRect(0, 0, W, H * 0.88);
+      }
+
+      // Twinkling Pixel Stars
+      stars.forEach((s) => {
+        const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        ctx.fillStyle = `rgba(235, 244, 255, ${twinkle})`;
+        if (s.isCross && twinkle > 0.65) {
+          ctx.fillRect(Math.round(s.x), Math.round(s.y - 3), 2, 8);
+          ctx.fillRect(Math.round(s.x - 3), Math.round(s.y), 8, 2);
+        } else {
+          ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        }
+      });
+
+      // Moon & Halo
+      const moonX = W * 0.82;
+      const moonY = H * 0.18;
+      const moonR = Math.min(W, H) * 0.05;
+
+      const halo = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 4.2);
+      halo.addColorStop(0, 'rgba(238, 242, 200, 0.28)');
+      halo.addColorStop(0.45, 'rgba(170, 202, 255, 0.08)');
+      halo.addColorStop(1, 'rgba(18, 34, 84, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonR * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ecefd0';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Distant Rolling Night Hills
+      ctx.fillStyle = '#142657';
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.88);
+      ctx.lineTo(0, H * 0.77);
+      ctx.quadraticCurveTo(W * 0.28, H * 0.71, W * 0.58, H * 0.78);
+      ctx.quadraticCurveTo(W * 0.82, H * 0.83, W, H * 0.75);
+      ctx.lineTo(W, H * 0.88);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#0e1c42';
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.89);
+      ctx.lineTo(0, H * 0.81);
+      ctx.quadraticCurveTo(W * 0.36, H * 0.85, W * 0.68, H * 0.79);
+      ctx.quadraticCurveTo(W * 0.88, H * 0.76, W, H * 0.81);
+      ctx.lineTo(W, H * 0.89);
+      ctx.closePath();
+      ctx.fill();
+
+      // Moonlit Meadow Base
+      const groundY = H * 0.875;
+      const grassGrad = ctx.createLinearGradient(0, groundY, 0, H);
+      grassGrad.addColorStop(0, '#297a3e');
+      grassGrad.addColorStop(0.35, '#1d5c2e');
+      grassGrad.addColorStop(1, '#10381b');
+      ctx.fillStyle = grassGrad;
+      ctx.fillRect(0, groundY, W, H - groundY);
+
+      // Swaying Grass Blades
+      grassBlades.forEach((b) => {
+        const localWind = wind * 14 + Math.sin(t * 2.4 + b.phase) * 2.2;
+        const tipX = b.x + b.lean * b.height + localWind;
+        const tipY = b.baseY - b.height;
+
+        ctx.strokeStyle = b.shade;
+        ctx.lineWidth = b.width;
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.baseY + 4);
+        ctx.quadraticCurveTo(b.x + localWind * 0.4, b.baseY - b.height * 0.5, tipX, tipY);
+        ctx.stroke();
+      });
+    }
+
+    function drawSinglePetalShape(length, width, curve, isHighlighted) {
+      const grad = ctx.createLinearGradient(0, 0, length, 0);
+      if (isHighlighted) {
+        grad.addColorStop(0, '#ffe8f3');
+        grad.addColorStop(0.35, '#ffffff');
+        grad.addColorStop(1, '#ffd4e8');
+      } else {
+        grad.addColorStop(0, '#c8d6eb');
+        grad.addColorStop(0.24, '#f2f7ff');
+        grad.addColorStop(0.85, '#ffffff');
+        grad.addColorStop(1, '#dce8fa');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(
+        length * 0.28,
+        -width * 0.62 + curve * length,
+        length * 0.78,
+        -width * 0.58 + curve * length,
+        length,
+        curve * length * 0.6
+      );
+      ctx.bezierCurveTo(
+        length * 0.78,
+        width * 0.58 + curve * length,
+        length * 0.28,
+        width * 0.62 + curve * length,
+        0,
+        0
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = isHighlighted ? 'rgba(255, 174, 212, 0.85)' : 'rgba(176, 198, 232, 0.45)';
+      ctx.lineWidth = isHighlighted ? 1.6 : 1;
+      ctx.stroke();
+    }
+
+    function drawDaisyChapter(t, wind) {
+      const pos = getFlowerHeadCenter();
+      const midX = (pos.rootX + pos.x) * 0.5 + Math.sin(stemSwayAngle) * 14;
+      const midY = (pos.rootY + pos.y) * 0.5;
+
+      // Stem
+      ctx.strokeStyle = '#1b5e2b';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pos.rootX, pos.rootY + 4);
+      ctx.quadraticCurveTo(midX, midY, pos.x, pos.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#3da352';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(pos.rootX - 1, pos.rootY + 4);
+      ctx.quadraticCurveTo(midX - 1, midY, pos.x - 1, pos.y);
+      ctx.stroke();
+
+      // Leaves
+      const drawLeaf = (tVal, side, leafLen, leafWid) => {
+        const lx = (1 - tVal) * (1 - tVal) * pos.rootX + 2 * (1 - tVal) * tVal * midX + tVal * tVal * pos.x;
+        const ly = (1 - tVal) * (1 - tVal) * pos.rootY + 2 * (1 - tVal) * tVal * midY + tVal * tVal * pos.y;
+        const leafAngle = side * 0.68 + stemSwayAngle * 0.85 + Math.sin(t * 2.1 + side) * 0.06 + wind * 1.4;
+
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(leafAngle);
+        ctx.fillStyle = '#3da352';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(side * leafLen * 0.5, -leafWid, side * leafLen, -leafLen * 0.25);
+        ctx.quadraticCurveTo(side * leafLen * 0.55, leafWid * 0.65, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawLeaf(0.32, 1, 44, 17);
+      drawLeaf(0.54, -1, 48, 18);
+
+      // Petals
+      const petalScale = Math.max(0.84, Math.min(1.14, Math.min(W, H) / 410));
+      petals.forEach((p, idx) => {
+        if (p.plucked) return;
+        const targetLift = idx === hoveredPetalIndex ? 1 : 0;
+        p.hoverLift += (targetLift - p.hoverLift) * 0.22;
+
+        const flutter =
+          Math.sin(t * p.flutterSpeed + p.flutterPhase) * 0.045 +
+          wind * (1.2 + Math.cos(p.baseAngle) * 0.5);
+        const angle = p.baseAngle + stemSwayAngle + flutter;
+
+        const radialOffset = (16 + p.hoverLift * 7) * petalScale;
+        const pLen = p.length * petalScale * (1 + p.hoverLift * 0.06);
+        const pWid = p.width * petalScale * (1 + p.hoverLift * 0.05);
+
+        ctx.save();
+        ctx.translate(pos.x + Math.cos(angle) * radialOffset, pos.y + Math.sin(angle) * radialOffset);
+        ctx.rotate(angle);
+        drawSinglePetalShape(pLen, pWid, p.curve, p.hoverLift > 0.35);
+        ctx.restore();
+      });
+
+      // Golden Disc
+      const discR = 23 * petalScale;
+      ctx.save();
+      ctx.translate(pos.x, pos.y);
+      if (daisyComplete) {
+        const glow = ctx.createRadialGradient(0, 0, discR * 0.5, 0, 0, discR * 2.6);
+        glow.addColorStop(0, 'rgba(255, 174, 212, 0.6)');
+        glow.addColorStop(1, 'rgba(255, 174, 212, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, discR * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const discGrad = ctx.createRadialGradient(-discR * 0.25, -discR * 0.25, 2, 0, 0, discR);
+      discGrad.addColorStop(0, '#ffd452');
+      discGrad.addColorStop(0.65, '#e8961e');
+      discGrad.addColorStop(1, '#9c520c');
+      ctx.fillStyle = discGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, discR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(120, 56, 6, 0.55)';
+      for (let r = 4; r < discR - 3; r += 4.5) {
+        const count = Math.floor((r * Math.PI * 2) / 5.5);
+        for (let k = 0; k < count; k++) {
+          const a = (k / count) * Math.PI * 2 + r;
+          ctx.fillRect(Math.round(Math.cos(a) * r), Math.round(Math.sin(a) * r), 2, 2);
+        }
+      }
+      ctx.restore();
+
+      // Falling Petals
+      for (let i = fallingPetals.length - 1; i >= 0; i--) {
+        const fp = fallingPetals[i];
+        if (!fp.landed) {
+          fp.flutterPhase += fp.flutterFreq * 0.016;
+          fp.vx += wind * 0.45 + Math.sin(fp.flutterPhase) * 0.085;
+          fp.vx *= 0.975;
+          fp.vy = Math.min(fp.vy + 0.038, 1.85);
+          fp.x += fp.vx;
+          fp.y += fp.vy;
+          fp.angle += fp.spin + Math.sin(fp.flutterPhase) * 0.035;
+
+          if (fp.y >= fp.landY) {
+            fp.y = fp.landY;
+            fp.landed = true;
+            fp.angle = (Math.random() - 0.5) * 0.35;
+          }
+        }
+        const tumbleScaleY = fp.landed ? 0.48 : 0.45 + 0.55 * Math.abs(Math.cos(fp.flutterPhase * 0.85));
+        ctx.save();
+        ctx.translate(fp.x, fp.y);
+        ctx.rotate(fp.angle);
+        ctx.scale(1, tumbleScaleY);
+        ctx.translate(-fp.length * 0.45, 0);
+        drawSinglePetalShape(fp.length, fp.width, fp.curve, false);
+        ctx.restore();
+      }
+    }
+
+    function drawWorldFlightChapter(t) {
+      // Glowing pixel constellation / flight path connecting our future destinations
+      const homeX = W * 0.22;
+      const homeY = H * 0.48;
+
+      // Home Beacon (Us / Kolkata)
+      ctx.fillStyle = '#ff9ec7';
+      ctx.fillRect(homeX - 4, homeY - 4, 8, 8);
+
+      DESTINATIONS.forEach((d, idx) => {
+        const dx = W * d.nx;
+        const dy = H * d.ny;
+        const isLit = visitedDests.has(idx);
+        const isActive = activeDestIndex === idx;
+
+        // Dashed pixel flight arc from home to destination
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        ctx.lineDashOffset = -t * 18;
+        ctx.strokeStyle = isLit ? 'rgba(255, 227, 143, 0.78)' : 'rgba(147, 189, 255, 0.28)';
+        ctx.lineWidth = isActive ? 2.4 : 1.4;
+        ctx.beginPath();
+        ctx.moveTo(homeX, homeY);
+        ctx.quadraticCurveTo((homeX + dx) * 0.5, Math.min(homeY, dy) - 55, dx, dy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Destination Star Beacon
+        const pulse = isActive ? 6 + Math.sin(t * 6) * 2 : isLit ? 5 : 3;
+        ctx.fillStyle = isLit ? '#ffe38f' : '#8eb8ff';
+        ctx.fillRect(Math.round(dx - pulse / 2), Math.round(dy - pulse / 2), Math.round(pulse), Math.round(pulse));
+      });
+    }
+
+    function updateAndDrawParticles(wind) {
+      fireflies.forEach((f) => {
+        f.phase += 0.03;
+        f.x += f.vx + wind * 8 + Math.sin(f.phase * 0.7) * 0.18;
+        f.y += f.vy + Math.cos(f.phase * 0.6) * 0.14;
+        if (f.y < H * 0.3) f.y = H * 0.9;
+        if (f.x < -10) f.x = W + 10;
+        if (f.x > W + 10) f.x = -10;
+
+        ctx.fillStyle = f.hue;
+        ctx.globalAlpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(f.phase * 1.6));
+        ctx.fillRect(Math.round(f.x), Math.round(f.y), Math.ceil(f.radius), Math.ceil(f.radius));
+        ctx.globalAlpha = 1;
+      });
+
+      for (let i = heartSparks.length - 1; i >= 0; i--) {
+        const sp = heartSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.024;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          heartSparks.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.life);
+        ctx.fillStyle = sp.color;
+        ctx.translate(Math.round(sp.x), Math.round(sp.y));
+        ctx.fillRect(-3, -2, 2, 2);
+        ctx.fillRect(1, -2, 2, 2);
+        ctx.fillRect(-4, 0, 8, 2);
+        ctx.fillRect(-2, 2, 4, 2);
+        ctx.fillRect(-1, 4, 2, 1);
+        ctx.restore();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. POINTER & TOUCH INTERACTION FOR DAISY PETALS
+     * =========================================================================
+     */
+    function findPetalAt(clientX, clientY) {
+      if (currentChapter !== 1 || daisyComplete) return -1;
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+
+      const pos = getFlowerHeadCenter();
+      const petalScale = Math.max(0.84, Math.min(1.14, Math.min(W, H) / 410));
+      let bestIdx = -1;
+      let bestDist = Infinity;
+
+      petals.forEach((p, idx) => {
+        if (p.plucked) return;
+        const angle = p.baseAngle + stemSwayAngle;
+        const midDist = (16 + p.length * 0.52) * petalScale;
+        const cx = pos.x + Math.cos(angle) * midDist;
+        const cy = pos.y + Math.sin(angle) * midDist;
+        const dist = Math.hypot(px - cx, py - cy);
+        if (dist < 34 * petalScale && dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    let isPointerDown = false;
+    canvas.addEventListener('pointermove', (e) => {
+      const idx = findPetalAt(e.clientX, e.clientY);
+      hoveredPetalIndex = idx;
+      canvas.style.cursor = idx !== -1 ? 'pointer' : 'default';
+      if (isPointerDown && idx !== -1) pluckPetal(idx);
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      const idx = findPetalAt(e.clientX, e.clientY);
+      if (idx !== -1) pluckPetal(idx);
+    });
+
+    window.addEventListener('pointerup', () => {
+      isPointerDown = false;
+    });
+
+    document.getElementById('restart-all-btn').addEventListener('click', () => {
+      ensureBgMusicPlaying();
+      unlockedSignals.clear();
+      document.querySelectorAll('.signal-node .node-label').forEach((lbl) => {
+        lbl.textContent = '[TAP TO OPEN]';
+        lbl.className = 'node-label text-[10px] text-[#283a63]';
+      });
+      document.getElementById('signal-prompt').textContent = 'TAP EACH MEMORY NODE (0/4)';
+      document.getElementById('signal-memory-text').textContent =
+        'First time I saw you in 2023, I’ve always wanted it to be you... tap each block above.';
+      initDaisy();
+      switchChapter(0);
+    });
+
+    /**
+     * =========================================================================
+     * 10. MAIN ANIMATION LOOP
+     * =========================================================================
+     */
+    function animate(now) {
+      const t = now * 0.001;
+      const wind = getWindAt(t);
+
+      const targetSway = wind * 1.45;
+      stemSwayVel = (stemSwayVel + (targetSway - stemSwayAngle) * 0.045) * 0.88;
+      stemSwayAngle += stemSwayVel;
+
+      headVelX = (headVelX - headBobX * 0.08) * 0.84;
+      headVelY = (headVelY - headBobY * 0.08) * 0.84;
+      headBobX += headVelX;
+      headBobY += headVelY;
+
+      ctx.clearRect(0, 0, W, H);
+      drawSharedWorld(t, wind);
+
+      if (currentChapter === 1) {
+        drawDaisyChapter(t, wind);
+      } else if (currentChapter === 2) {
+        drawWorldFlightChapter(t);
+      }
+
+      updateAndDrawParticles(wind);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeStage);
+
+    window.onload = function () {
+      ensureBgMusicPlaying();
+      buildDitherPattern();
+      resizeStage();
+      initDaisy();
+      prepareFinalLetterWords();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
